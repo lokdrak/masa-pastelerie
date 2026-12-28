@@ -1,0 +1,225 @@
+/* ==========================================================================
+   MASA Pastelerie — Módulo 2 (Manifiesto & Destacados) y Cinta Marquee
+   ========================================================================== */
+
+.module-manifesto {
+  min-height: calc(100dvh - var(--nav-height));
+  display: grid;
+  grid-template-columns: 42% 58%;
+}
+
+.manifesto-left {
+  background: var(--masa-burgundy);
+  color: var(--masa-blush);
+  padding: clamp(36px, 6vw, 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.manifesto-title {
+  margin: 14px 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.9rem, 5.2vw, 4.9rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: var(--masa-blush-wordmark);
+}
+
+.manifesto-tagline {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  color: var(--masa-blush-light);
+}
+
+.manifesto-desc {
+  margin: 0;
+  max-width: 38ch;
+  font-size: 0.96rem;
+  color: rgba(247, 214, 223, 0.88);
+  line-height: 1.65;
+}
+
+.manifesto-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.manifesto-right {
+  background: var(--masa-blush);
+  color: var(--masa-burgundy);
+  padding: clamp(32px, 5vw, 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.manifesto-right__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.editorial-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  flex: 1;
+  align-items: stretch;
+}
+
+.editorial-card {
+  border: none;
+  padding: 0;
+  background: var(--masa-cream);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+}
+
+.editorial-card__media {
+  flex: 1;
+  min-height: 240px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--masa-cream-warm);
+}
+
+.editorial-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.editorial-card:hover .editorial-card__media img {
+  transform: scale(1.05);
+}
+
+.editorial-card__body {
+  padding: 14px 16px 16px;
+}
+
+.editorial-card__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--masa-burgundy);
+}
+
+.editorial-card__note {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--masa-cocoa-soft);
+}
+
+.manifesto-right__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--masa-burgundy);
+  border-top: 1px solid rgba(94, 29, 45, 0.16);
+  padding-top: 14px;
+}
+
+/* Cinta marquee editorial */
+.brand-marquee {
+  background: var(--masa-burgundy-deep);
+  color: var(--masa-blush);
+  overflow: hidden;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.brand-marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 36px;
+  animation: marqueeScroll 28s linear infinite;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1024px) {
+  .module-manifesto {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .editorial-showcase {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .editorial-card:last-child {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .editorial-card:last-child .editorial-card__media {
+    width: 126px;
+    min-height: 112px;
+    flex: none;
+    aspect-ratio: 1 / 1;
+  }
+
+  .editorial-card__media {
+    min-height: 170px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee__track {
+    animation: none;
+  }
+}

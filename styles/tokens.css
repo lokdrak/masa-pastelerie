@@ -1,0 +1,58 @@
+/* ==========================================================================
+   MASA Pastelerie — Design Tokens
+   Paleta oficial de @masapastelerie + Preset Aprobado del Portal Tríptico
+   ========================================================================== */
+
+:root {
+  /* Marca & Portal Aprobado */
+  --masa-burgundy: #5e1d2d;
+  --masa-burgundy-deep: #421320;
+  --masa-burgundy-soft: #752b3d;
+  --masa-blush: #f7d6df;
+  --masa-blush-light: #fce6ec;
+  --masa-blush-wordmark: #f5d6dd;
+  --masa-blush-copy: #f5dde2;
+  --masa-cream: #fbf6f1;
+  --masa-cream-3d: #efe8db;
+  --masa-cream-warm: #f3e9df;
+  --masa-taupe: #beb0a4;
+  --masa-taupe-muted: #c7b6ae;
+  --masa-cocoa: #3b2824;
+  --masa-cocoa-soft: #644b45;
+  --masa-white: #ffffff;
+  --masa-outline-dark: #8b5662;
+  --masa-outline-light: #efe6dd;
+
+  /* Tipografía editorial */
+  --font-serif: 'Bodoni Moda', 'Bodoni MT', 'Didot', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Radios y sombras */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 12px 32px rgba(66, 19, 32, 0.08);
+  --shadow-card: 0 18px 42px rgba(66, 19, 32, 0.12);
+  --shadow-float: 0 14px 36px rgba(66, 19, 32, 0.28);
+
+  /* Bordes */
+  --border-subtle: rgba(94, 29, 45, 0.12);
+  --border-light: rgba(247, 214, 223, 0.22);
+
+  /* Capas (z-index) */
+  --z-base: 1;
+  --z-chapter: 20;
+  --z-header: 35;
+  --z-fab: 40;
+  --z-portal: 60;
+  --z-backdrop: 70;
+  --z-drawer: 80;
+  --z-modal: 90;
+  --z-toast: 100;
+
+  /* Layout */
+  --container-max: 1240px;
+  --nav-height: 68px;
+}

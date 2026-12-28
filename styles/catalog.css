@@ -1,0 +1,511 @@
+/* ==========================================================================
+   MASA Pastelerie — Módulos 3 (La Carta), 4 (Especiales) y 5 (H·C·E·L)
+   ========================================================================== */
+
+.section-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 84px) 24px;
+}
+
+/* Módulo 3: La Carta Interactiva */
+.module-catalog {
+  min-height: 100dvh;
+  background: var(--masa-cream);
+  color: var(--masa-cocoa);
+  display: flex;
+  flex-direction: column;
+}
+
+.catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.section-eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--masa-burgundy);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--masa-burgundy);
+}
+
+.catalog-subtitle {
+  margin: 8px 0 0;
+  max-width: 50ch;
+  font-size: 0.94rem;
+  color: var(--masa-cocoa-soft);
+}
+
+.catalog-meta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--masa-burgundy);
+  background: var(--masa-blush-light);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+}
+
+/* Filtros de categoría */
+.filter-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin-bottom: 26px;
+  scrollbar-width: thin;
+}
+
+.filter-btn {
+  flex: 0 0 auto;
+  padding: 9px 18px;
+  border: 1px solid rgba(94, 29, 45, 0.16);
+  border-radius: var(--radius-pill);
+  background: var(--masa-white);
+  color: var(--masa-cocoa);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--masa-burgundy);
+  color: var(--masa-burgundy);
+}
+
+.filter-btn.is-active {
+  background: var(--masa-burgundy);
+  border-color: var(--masa-burgundy);
+  color: var(--masa-blush-light);
+}
+
+/* Grilla de productos */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product-card {
+  background: var(--masa-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 20px rgba(66, 19, 32, 0.04);
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+}
+
+.product-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--masa-cream-warm);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+}
+
+.product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-card__media img {
+  transform: scale(1.04);
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(94, 29, 45, 0.9);
+  color: var(--masa-blush-light);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.product-card__body {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.product-card__cat {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--masa-cocoa-soft);
+}
+
+.product-card__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--masa-burgundy-deep);
+}
+
+.product-card__desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--masa-cocoa-soft);
+  line-height: 1.48;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-card__foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(94, 29, 45, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.product-card__price {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--masa-burgundy);
+}
+
+.btn-add {
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 8px 14px;
+  background: var(--masa-blush);
+  color: var(--masa-burgundy-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-add:hover {
+  background: var(--masa-burgundy);
+  color: var(--masa-blush-light);
+  transform: translateY(-1px);
+}
+
+/* Módulo 4: Especiales & Celebraciones */
+.module-events {
+  min-height: 100dvh;
+  background: var(--masa-blush);
+  color: var(--masa-burgundy-deep);
+  display: flex;
+  align-items: center;
+}
+
+.events-layout {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.events-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.events-pill {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--masa-burgundy);
+  color: var(--masa-blush-light);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.events-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  color: var(--masa-burgundy-deep);
+}
+
+.events-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--masa-cocoa);
+  max-width: 44ch;
+}
+
+.occasion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.occasion-chip {
+  border: 1.5px solid rgba(94, 29, 45, 0.28);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  background: rgba(251, 246, 241, 0.78);
+  color: var(--masa-burgundy-deep);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.occasion-chip:hover {
+  background: var(--masa-burgundy);
+  border-color: var(--masa-burgundy);
+  color: var(--masa-blush-light);
+}
+
+.events-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--masa-burgundy);
+  opacity: 0.88;
+}
+
+.events-gallery {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  height: min(600px, 72dvh);
+}
+
+.events-gallery__item {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background: var(--masa-cream);
+}
+
+.events-gallery__item--tall {
+  grid-row: span 2;
+}
+
+.events-gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Módulo 5: Horarios, Envíos & Contacto (H·C·E·L) */
+.module-contact {
+  min-height: 100dvh;
+  background: var(--masa-burgundy);
+  color: var(--masa-blush);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contact-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 36px;
+}
+
+.contact-logo {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(247, 214, 223, 0.35);
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  font-weight: 700;
+  color: var(--masa-blush-wordmark);
+  line-height: 1.05;
+}
+
+.contact-tagline {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--masa-blush-light);
+}
+
+.hcel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.hcel-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: rgba(247, 214, 223, 0.08);
+  border: 1px solid rgba(247, 214, 223, 0.2);
+}
+
+.hcel-card__badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--masa-blush);
+  color: var(--masa-burgundy-deep);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.hcel-card__title {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--masa-blush-light);
+}
+
+.hcel-card__text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(247, 214, 223, 0.86);
+  line-height: 1.55;
+}
+
+.hcel-card__link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--masa-blush);
+  border-bottom: 1px solid rgba(247, 214, 223, 0.5);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-light);
+  padding: 22px 24px;
+}
+
+.site-footer__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.84rem;
+  color: rgba(247, 214, 223, 0.82);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .events-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .events-gallery {
+    height: 360px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-container {
+    padding: 40px 16px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .product-card__body {
+    padding: 12px;
+  }
+
+  .product-card__title {
+    font-size: 1rem;
+  }
+
+  .product-card__desc {
+    display: none;
+  }
+
+  .product-card__foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .btn-add {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hcel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hcel-card {
+    padding: 18px;
+  }
+
+  .events-gallery {
+    height: 290px;
+    gap: 10px;
+  }
+}
