@@ -6,12 +6,12 @@
   <title>MASA Pastelerie — l'essence de la saveur | Lima, Perú</title>
   <meta
     name="description"
-    content="MASA Pastelerie en Lima, Perú. Tortas enteras artesanales, cheesecakes, pies, tartaletas, brownies y pedidos especiales por WhatsApp."
+    content="MASA Pastelerie en Lima, Perú. Tortas artesanales, cheesecakes, pies, tartaletas, brownies y empanadas. Arma tu box y pide por WhatsApp."
   />
   <meta property="og:title" content="MASA Pastelerie — l'essence de la saveur" />
   <meta
     property="og:description"
-    content="Todo empieza en una idea y se transforma en esencia. Descubre nuestra carta de pastelería artesanal en Lima."
+    content="Todo empieza en una idea y se transforma en esencia. Arma tu pedido de pastelería artesanal en Lima."
   />
   <meta property="og:image" content="./assets/images/logo-masa.jpg" />
   <meta property="og:type" content="website" />
@@ -21,341 +21,157 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/portal.css" />
-  <link rel="stylesheet" href="./styles/base.css" />
-  <link rel="stylesheet" href="./styles/manifesto.css" />
-  <link rel="stylesheet" href="./styles/catalog.css" />
+  <link rel="stylesheet" href="./styles/bento.css" />
+  <link rel="stylesheet" href="./styles/sections.css" />
   <link rel="stylesheet" href="./styles/overlays.css" />
 </head>
-<body class="portal-locked">
+<body>
 
-  <!-- ESCENA 1: PORTAL TRÍPTICO 3D (Preset exacto aprobado de @masapastelerie) -->
-  <section id="portal-stage" class="portal-stage" aria-label="Bienvenida a MASA Pastelerie">
-    <div id="portal-grid" class="portal-grid"></div>
-    <div class="portal-cta-wrap">
-      <button id="portal-enter-btn" type="button" class="portal-cta">
-        <span>Entrar a la carta</span>
-        <span class="portal-cta__arrow" aria-hidden="true">↓</span>
+  <main class="bento-shell">
+    <!-- CABECERA BENTO EDITORIAL -->
+    <section class="bento-hero" aria-label="Bienvenida MASA Pastelerie">
+      <div class="bento-brand">
+        <div class="bento-brand__top">
+          <span>Lima · Perú</span>
+          <a href="https://www.instagram.com/masapastelerie/" target="_blank" rel="noopener noreferrer">@masapastelerie</a>
+        </div>
+        <div>
+          <h1 class="bento-brand__word">masa</h1>
+          <p class="bento-brand__sub">Todo empieza en una idea y se transforma en esencia.</p>
+          <nav class="bento-brand__nav" aria-label="Secciones">
+            <a href="#carta">La Carta</a>
+            <a href="#especiales">Especiales</a>
+            <a href="#contacto">Contacto</a>
+          </nav>
+        </div>
+      </div>
+
+      <button type="button" class="bento-photo-tile" data-open-modal="carrot-cake" aria-label="Ver Carrot cake">
+        <img src="./assets/images/carrot-cake.jpg" alt="Carrot cake" decoding="async" />
+        <span class="bento-photo-tile__tag">Carrot cake · S/ 9.00</span>
       </button>
-      <p class="portal-hint">Desliza o haz scroll para abrir las puertas</p>
-    </div>
-  </section>
 
-  <!-- CONTENIDO PRINCIPAL QUE EMERGE DETRÁS DE LAS PUERTAS -->
-  <div id="site-shell" class="site-shell">
+      <div class="bento-stack">
+        <div class="bento-blush">
+          <h2 class="bento-blush__title">¿Un postre hoy?</h2>
+          <p class="bento-blush__sub">Siempre es un sí.</p>
+        </div>
 
-    <!-- Navbar sticky -->
-    <header class="site-header">
-      <div class="site-header__inner">
-        <a href="#manifiesto" class="brand-mark" aria-label="MASA Pastelerie Inicio">
-          <span class="brand-mark__word">masa</span>
-          <span class="brand-mark__sub">pastelerie</span>
+        <button type="button" class="bento-mini-card" data-open-modal="pie-manzana" aria-label="Ver Pie de manzana">
+          <img src="./assets/images/pie-manzana.jpg" alt="Pie de manzana" decoding="async" />
+          <div>
+            <h3 class="bento-mini-card__title">Pie de manzana</h3>
+            <p class="bento-mini-card__meta">S/ 8.00 · Recién horneado</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- LA CARTA (11 PRODUCTOS CON PRECIOS REALES) -->
+    <section id="carta" aria-label="La Carta">
+      <div class="catalog-head">
+        <h2 class="catalog-title">Arma tu box</h2>
+        <span id="catalog-count" class="catalog-count">11 postres</span>
+      </div>
+      <div id="filter-strip" class="filter-strip" role="tablist" aria-label="Filtrar por categoría"></div>
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+
+    <!-- ESPECIALES & CELEBRACIONES -->
+    <section id="especiales" class="bento-events" aria-label="Especiales y celebraciones">
+      <div>
+        <span class="btn-burgundy" style="padding: 6px 14px; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: default;">Pedidos a medida</span>
+        <h2 class="bento-events__title">Tortas enteras para momentos inolvidables</h2>
+        <p class="bento-events__text">
+          Preparamos tortas completas, cheesecakes y cajitas surtidas para cumpleaños,
+          aniversarios y eventos en Lima. Elige una ocasión y cotiza directo:
+        </p>
+        <div class="occasion-chips">
+          <button type="button" class="occasion-chip" data-occasion="Cumpleaños">Cumpleaños</button>
+          <button type="button" class="occasion-chip" data-occasion="Aniversario">Aniversario</button>
+          <button type="button" class="occasion-chip" data-occasion="Mesa Dulce / Evento">Mesa Dulce</button>
+          <button type="button" class="occasion-chip" data-occasion="Box para Regalo">Box para Regalo</button>
+        </div>
+        <a
+          href="https://wa.me/51918760291?text=%C2%A1Hola%20MASA%20Pastelerie!%20Quisiera%20cotizar%20un%20pedido%20especial."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-burgundy"
+        >
+          Cotizar por WhatsApp · 918 760 291
         </a>
-
-        <nav class="site-nav" aria-label="Navegación principal">
-          <a href="#manifiesto" class="site-nav__link is-active">Inicio</a>
-          <a href="#carta" class="site-nav__link">La Carta</a>
-          <a href="#especiales" class="site-nav__link">Especiales</a>
-          <a href="#contacto" class="site-nav__link">Contacto</a>
-        </nav>
-
-        <div class="header-actions">
-          <button id="portal-replay-btn" type="button" class="btn-portal-replay" title="Volver a ver la portada 3D">
-            Portal
-          </button>
-          <button id="cart-nav-btn" type="button" class="btn-cart-nav" aria-label="Abrir pedido">
-            <span>Pedido</span>
-            <span id="cart-count-nav" class="cart-badge">0</span>
-          </button>
-          <button
-            id="menu-toggle-btn"
-            type="button"
-            class="btn-menu-toggle"
-            aria-label="Abrir menú"
-            aria-expanded="false"
-          >
-            ☰
-          </button>
-        </div>
       </div>
-    </header>
 
-    <!-- Menú móvil -->
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Menú móvil">
-      <a href="#manifiesto" class="mobile-nav__link">Inicio &amp; Manifiesto</a>
-      <a href="#carta" class="mobile-nav__link">La Carta (12)</a>
-      <a href="#especiales" class="mobile-nav__link">Especiales &amp; Eventos</a>
-      <a href="#contacto" class="mobile-nav__link">Horarios &amp; Contacto</a>
-    </nav>
+      <div class="events-collage">
+        <img
+          src="./assets/images/torta-chocolate-virutas.jpg"
+          alt="Torta de chocolate"
+          class="events-collage__tall"
+          loading="lazy"
+          style="object-position: center top;"
+        />
+        <img src="./assets/images/cheesecake-arandanos.jpg" alt="Cheesecake frutos rojos" loading="lazy" />
+        <img src="./assets/images/cheesecake-maracuya.jpg" alt="Cheesecake de maracumango" loading="lazy" />
+      </div>
+    </section>
 
-    <!-- Indicador lateral de capítulos (PC) -->
-    <aside class="chapter-nav" aria-label="Indicador de secciones">
-      <button type="button" class="chapter-nav__dot is-active" data-target="manifiesto" aria-label="Ir a Manifiesto"></button>
-      <button type="button" class="chapter-nav__dot" data-target="carta" aria-label="Ir a La Carta"></button>
-      <button type="button" class="chapter-nav__dot" data-target="especiales" aria-label="Ir a Especiales"></button>
-      <button type="button" class="chapter-nav__dot" data-target="contacto" aria-label="Ir a Contacto"></button>
-    </aside>
-
-    <main>
-      <!-- MÓDULO 2: MANIFIESTO & DESTACADOS -->
-      <section id="manifiesto" class="module-manifesto">
-        <div class="manifesto-left">
-          <div class="reveal-item">
-            <p class="eyebrow">l'essence de la saveur · Lima, Perú</p>
-            <h1 class="manifesto-title">¿UN<br />POSTRE<br />HOY?</h1>
-            <p class="manifesto-tagline">Siempre es un sí.</p>
-            <p class="manifesto-desc">
-              Pastelería artesanal hecha con cariño, ingredientes honestos y el equilibrio justo
-              de dulzura. Todo empieza en una idea y se transforma en esencia.
-            </p>
-          </div>
-          <div class="manifesto-actions reveal-item">
-            <a href="#carta" class="btn-primary">Explorar la carta →</a>
-            <a
-              href="https://www.instagram.com/masapastelerie/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-outline-light"
-            >
-              @masapastelerie
-            </a>
-          </div>
-        </div>
-
-        <div class="manifesto-right">
-          <div class="manifesto-right__head">
-            <span>Selección editorial</span>
-            <span>Imperdibles</span>
-          </div>
-
-          <div class="editorial-showcase">
-            <button type="button" class="editorial-card reveal-item" data-showcase-id="carrot-cake">
-              <div class="editorial-card__media">
-                <img src="./assets/images/carrot-cake.jpg" alt="Carrot Cake & Pecanas" decoding="async" />
-              </div>
-              <div class="editorial-card__body">
-                <h2 class="editorial-card__name">Carrot Cake</h2>
-                <p class="editorial-card__note">Frosting en espiral &amp; pecanas</p>
-              </div>
-            </button>
-
-            <button type="button" class="editorial-card reveal-item" data-showcase-id="torta-chocolate">
-              <div class="editorial-card__media">
-                <img src="./assets/images/torta-chocolate.jpg" alt="Torta de Chocolate Espiral" decoding="async" />
-              </div>
-              <div class="editorial-card__body">
-                <h2 class="editorial-card__name">Chocolate</h2>
-                <p class="editorial-card__note">Fudge artesanal en espiral</p>
-              </div>
-            </button>
-
-            <button type="button" class="editorial-card reveal-item" data-showcase-id="pie-manzana">
-              <div class="editorial-card__media">
-                <img src="./assets/images/pie-manzana.jpg" alt="Pie de Manzana Artesanal" decoding="async" />
-              </div>
-              <div class="editorial-card__body">
-                <h2 class="editorial-card__name">Pie de Manzana</h2>
-                <p class="editorial-card__note">Enrejado dorado &amp; canela</p>
-              </div>
-            </button>
-          </div>
-
-          <div class="manifesto-right__foot">
-            <span>Hecho en Lima · Pedidos personalizados</span>
-            <strong>12 postres en carta</strong>
-          </div>
-        </div>
-      </section>
-
-      <!-- CINTA DE MARCA -->
-      <div class="brand-marquee" aria-hidden="true">
-        <div class="brand-marquee__track">
-          <span>Todo empieza en una idea</span><span>·</span>
-          <span>y se transforma en esencia</span><span>·</span>
-          <span>Pastelería artesanal</span><span>·</span>
-          <span>Lima, Perú</span><span>·</span>
-          <span>@masapastelerie</span><span>·</span>
-          <span>Todo empieza en una idea</span><span>·</span>
-          <span>y se transforma en esencia</span><span>·</span>
-          <span>Pastelería artesanal</span><span>·</span>
-          <span>Lima, Perú</span><span>·</span>
-          <span>@masapastelerie</span><span>·</span>
+    <!-- CONTACTO (H · C · E · L) -->
+    <footer id="contacto" class="bento-contact">
+      <div class="contact-top">
+        <img src="./assets/images/logo-masa.jpg" alt="Logo MASA Pastelerie" class="contact-logo" />
+        <div>
+          <h2 class="contact-title">Haz tu pedido hoy</h2>
+          <p style="margin:4px 0 0; font-family:var(--font-serif); font-style:italic; color:var(--masa-blush-light);">
+            l'essence de la saveur · Lima, Perú
+          </p>
         </div>
       </div>
 
-      <!-- MÓDULO 3: LA CARTA INTERACTIVA -->
-      <section id="carta" class="module-catalog">
-        <div class="section-container">
-          <header class="catalog-header reveal-item">
-            <div>
-              <p class="section-eyebrow">Nuestra Carta</p>
-              <h2 class="section-title">Elige tus favoritos</h2>
-              <p class="catalog-subtitle">
-                Toca cualquier postre para ver detalles o agrégalo directo a tu pedido para
-                enviarlo por WhatsApp al <strong>918 760 291</strong>.
-              </p>
-            </div>
-            <span id="catalog-count" class="catalog-meta">12 postres</span>
-          </header>
+      <div class="hcel-grid">
+        <article class="hcel-item">
+          <span class="hcel-badge" aria-hidden="true">H</span>
+          <h3>Horario</h3>
+          <p>Lun – Sáb · 9:00 a.m. – 7:00 p.m. (ref.)</p>
+        </article>
+        <article class="hcel-item">
+          <span class="hcel-badge" aria-hidden="true">C</span>
+          <h3>Pedidos</h3>
+          <p><a href="https://wa.me/51918760291" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp: 918 760 291</a></p>
+        </article>
+        <article class="hcel-item">
+          <span class="hcel-badge" aria-hidden="true">E</span>
+          <h3>Envíos Lima</h3>
+          <p>Delivery coordinado y recojo previa cita.</p>
+        </article>
+        <article class="hcel-item">
+          <span class="hcel-badge" aria-hidden="true">L</span>
+          <h3>Instagram</h3>
+          <p><a href="https://www.instagram.com/masapastelerie/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">@masapastelerie</a></p>
+        </article>
+      </div>
 
-          <div id="filter-strip" class="filter-strip" role="tablist" aria-label="Filtrar por categoría"></div>
-          <div id="products-grid" class="products-grid"></div>
-        </div>
-      </section>
+      <div class="contact-foot">
+        <span>© 2026 MASA Pastelerie · Lima, Perú</span>
+        <a href="https://wa.me/51918760291" target="_blank" rel="noopener noreferrer" class="btn-primary">Escribir al 918 760 291</a>
+      </div>
+    </footer>
+  </main>
 
-      <!-- MÓDULO 4: ESPECIALES & CELEBRACIONES -->
-      <section id="especiales" class="module-events">
-        <div class="section-container events-layout">
-          <div class="events-copy reveal-item">
-            <span class="events-pill">Pedidos a medida</span>
-            <h2 class="events-title">Tortas enteras para momentos inolvidables</h2>
-            <p class="events-text">
-              Preparamos tortas completas, cheesecakes y cajitas surtidas para cumpleaños,
-              aniversarios, reuniones y eventos en Lima. Elige una ocasión para cotizar directo:
-            </p>
-            <div class="occasion-chips">
-              <button type="button" class="occasion-chip" data-occasion="Cumpleaños">Cumpleaños</button>
-              <button type="button" class="occasion-chip" data-occasion="Aniversario">Aniversario</button>
-              <button type="button" class="occasion-chip" data-occasion="Mesa Dulce / Evento">Mesa Dulce / Evento</button>
-              <button type="button" class="occasion-chip" data-occasion="Box para Regalo">Box para Regalo</button>
-            </div>
-            <div>
-              <a
-                href="https://wa.me/51918760291?text=%C2%A1Hola%20MASA%20Pastelerie!%20Quisiera%20cotizar%20una%20torta%20entera%20o%20pedido%20especial."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-burgundy"
-              >
-                Cotizar por WhatsApp · 918 760 291
-              </a>
-            </div>
-            <p class="events-note">Recomendamos reservar con 48 horas de anticipación (editable).</p>
-          </div>
-
-          <div class="events-gallery reveal-item">
-            <div class="events-gallery__item events-gallery__item--tall">
-              <img
-                src="./assets/images/torta-chocolate-virutas.jpg"
-                alt="Torta Chocolate Especial"
-                loading="lazy"
-                decoding="async"
-                style="object-position: center top;"
-              />
-            </div>
-            <div class="events-gallery__item">
-              <img
-                src="./assets/images/cheesecake-arandanos.jpg"
-                alt="Cheesecake de Arándanos"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="events-gallery__item">
-              <img
-                src="./assets/images/cheesecake-maracuya.jpg"
-                alt="Cheesecake de Maracuyá"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- MÓDULO 5: HORARIOS, ENVÍOS & CONTACTO (H · C · E · L) -->
-      <section id="contacto" class="module-contact">
-        <div class="section-container">
-          <div class="contact-hero reveal-item">
-            <img src="./assets/images/logo-masa.jpg" alt="Logo MASA Pastelerie" class="contact-logo" />
-            <div>
-              <h2 class="contact-title">Haz tu pedido hoy</h2>
-              <p class="contact-tagline">l'essence de la saveur · Lima, Perú</p>
-            </div>
-          </div>
-
-          <div class="hcel-grid reveal-item">
-            <article class="hcel-card">
-              <div class="hcel-card__badge" aria-hidden="true">H</div>
-              <div>
-                <h3 class="hcel-card__title">Horario</h3>
-                <p class="hcel-card__text">
-                  Lunes a Sábado · 9:00 a.m. – 7:00 p.m. (referencial, fácil de actualizar en
-                  <code>menu-data.js</code>).
-                </p>
-              </div>
-            </article>
-
-            <article class="hcel-card">
-              <div class="hcel-card__badge" aria-hidden="true">C</div>
-              <div>
-                <h3 class="hcel-card__title">Carta &amp; Pedidos</h3>
-                <p class="hcel-card__text">Atención directa para precios, sabores y fechas disponibles.</p>
-                <a
-                  href="https://wa.me/51918760291?text=%C2%A1Hola%20MASA%20Pastelerie!%20Quisiera%20hacer%20una%20consulta."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="hcel-card__link"
-                >
-                  WhatsApp: 918 760 291 →
-                </a>
-              </div>
-            </article>
-
-            <article class="hcel-card">
-              <div class="hcel-card__badge" aria-hidden="true">E</div>
-              <div>
-                <h3 class="hcel-card__title">Envíos Lima</h3>
-                <p class="hcel-card__text">
-                  Delivery coordinado en Lima Metropolitana y opción de recojo previa coordinación.
-                </p>
-              </div>
-            </article>
-
-            <article class="hcel-card">
-              <div class="hcel-card__badge" aria-hidden="true">L</div>
-              <div>
-                <h3 class="hcel-card__title">Síguenos en Instagram</h3>
-                <p class="hcel-card__text">Descubre lanzamientos, especiales de temporada y más.</p>
-                <a
-                  href="https://www.instagram.com/masapastelerie/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="hcel-card__link"
-                >
-                  @masapastelerie →
-                </a>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <footer class="site-footer">
-          <div class="site-footer__inner">
-            <span>© 2026 MASA Pastelerie · Lima, Perú</span>
-            <a
-              href="https://wa.me/51918760291"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-primary"
-            >
-              Escribir al 918 760 291
-            </a>
-          </div>
-        </footer>
-      </section>
-    </main>
+  <!-- BARRA FIJA INFERIOR "TU BOX" -->
+  <div class="box-bar" role="region" aria-label="Resumen de tu pedido">
+    <div class="box-bar__left">
+      <div id="box-thumbs" class="box-thumbs"></div>
+      <span id="box-summary">Tu Box: <strong>0 postres</strong> · S/ 0.00</span>
+    </div>
+    <button id="box-open-btn" type="button" class="btn-primary" style="padding: 9px 18px; font-size: 0.82rem;">
+      Ver pedido →
+    </button>
   </div>
-
-  <!-- BOTÓN FLOTANTE DE CARRITO -->
-  <button id="cart-fab" type="button" class="cart-fab is-hidden" aria-label="Ver tu pedido">
-    <span>Tu pedido</span>
-    <span id="cart-count-fab" class="cart-fab__count">0</span>
-  </button>
 
   <!-- BACKDROP COMPARTIDO -->
   <div id="overlay-backdrop" class="overlay-backdrop"></div>
@@ -366,9 +182,10 @@
       <button id="modal-close-btn" type="button" class="product-modal__close" aria-label="Cerrar detalle">✕</button>
       <div class="product-modal__media">
         <img id="modal-img" src="./assets/images/carrot-cake.jpg" alt="" />
+        <div id="modal-gallery" class="modal-gallery" hidden></div>
       </div>
       <div class="product-modal__content">
-        <span id="modal-badge" class="product-modal__badge">Destacado</span>
+        <span id="modal-badge" class="product-modal__badge">Favorito</span>
         <h3 id="modal-title" class="product-modal__title">Producto</h3>
         <p id="modal-desc" class="product-modal__desc"></p>
         <div class="product-modal__meta">
@@ -390,14 +207,14 @@
   <!-- DRAWER LATERAL DEL CARRITO -->
   <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Tu pedido">
     <div class="cart-drawer__head">
-      <h2 class="cart-drawer__title">Tu pedido</h2>
+      <h2 class="cart-drawer__title">Tu Box</h2>
       <button id="cart-close-btn" type="button" class="cart-drawer__close" aria-label="Cerrar pedido">✕</button>
     </div>
     <div id="cart-drawer-body" class="cart-drawer__body"></div>
     <div class="cart-drawer__foot">
       <div class="cart-summary">
-        <span>Total de artículos</span>
-        <strong id="cart-summary-count">0 productos</strong>
+        <span>Total estimado</span>
+        <strong id="cart-summary-count">0 productos · S/ 0.00</strong>
       </div>
       <button id="cart-send-wa" type="button" class="btn-burgundy">Enviar pedido por WhatsApp</button>
       <button id="cart-clear-btn" type="button" class="cart-clear-btn">Vaciar pedido</button>

@@ -445,3 +445,36 @@
     padding: 11px 16px;
   }
 }
+
+/* Galería de miniaturas dentro del modal (Torta de chocolate unificada) */
+.modal-gallery {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  background: var(--masa-cream-warm);
+}
+
+.modal-gallery[hidden] {
+  display: none;
+}
+
+.modal-gallery__thumb {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--masa-white);
+}
+
+.modal-gallery__thumb.is-active {
+  border-color: var(--masa-burgundy);
+}
+
+.modal-gallery__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

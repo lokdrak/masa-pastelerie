@@ -1,0 +1,454 @@
+/* ==========================================================================
+   MASA Pastelerie — Diseño Oficial (Bento Editorial & Arma tu Box)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #efeae4;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--masa-cocoa);
+  background: #efeae4;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-bottom: 82px;
+}
+
+body.overlay-open {
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--masa-burgundy);
+  outline-offset: 2px;
+}
+
+.bento-shell {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 28px) clamp(16px, 4vw, 32px) 48px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3.5vw, 36px);
+}
+
+/* Botones compartidos */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--masa-blush);
+  color: var(--masa-burgundy-deep);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--masa-blush-light);
+  transform: translateY(-1px);
+}
+
+.btn-burgundy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--masa-burgundy);
+  color: var(--masa-blush-light);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-burgundy:hover {
+  background: var(--masa-burgundy-deep);
+  transform: translateY(-1px);
+}
+
+/* Hero Bento de 3 bloques */
+.bento-hero {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr 1fr;
+  gap: 16px;
+}
+
+.bento-brand {
+  border-radius: 28px;
+  padding: clamp(22px, 3vw, 34px);
+  background: var(--masa-burgundy);
+  color: var(--masa-blush-wordmark);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 250px;
+  box-shadow: var(--shadow-soft);
+}
+
+.bento-brand__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.bento-brand__word {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 5.2vw, 4.4rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--masa-blush-wordmark);
+}
+
+.bento-brand__sub {
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--masa-blush-light);
+}
+
+.bento-brand__nav {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(247, 214, 223, 0.9);
+}
+
+.bento-brand__nav a {
+  border-bottom: 1px solid rgba(247, 214, 223, 0.35);
+  padding-bottom: 2px;
+}
+
+.bento-photo-tile {
+  position: relative;
+  border: none;
+  padding: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  min-height: 250px;
+  background: var(--masa-cream-warm);
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+
+.bento-photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.bento-photo-tile:hover img {
+  transform: scale(1.04);
+}
+
+.bento-photo-tile__tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(251, 246, 241, 0.95);
+  color: var(--masa-burgundy-deep);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.bento-stack {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 14px;
+}
+
+.bento-blush {
+  border-radius: 24px;
+  padding: 22px;
+  background: var(--masa-blush);
+  color: var(--masa-burgundy-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.bento-blush__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.bento-blush__sub {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+}
+
+.bento-mini-card {
+  border: none;
+  border-radius: 24px;
+  padding: 10px 16px 10px 10px;
+  background: var(--masa-white);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease;
+}
+
+.bento-mini-card:hover {
+  transform: translateY(-2px);
+}
+
+.bento-mini-card img {
+  width: 78px;
+  height: 78px;
+  border-radius: 16px;
+  object-fit: cover;
+  flex: none;
+}
+
+.bento-mini-card__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--masa-burgundy);
+}
+
+.bento-mini-card__meta {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--masa-cocoa-soft);
+}
+
+/* Sección La Carta */
+.catalog-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.catalog-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  color: var(--masa-burgundy-deep);
+  line-height: 1.08;
+}
+
+.catalog-count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--masa-burgundy);
+  background: rgba(247, 214, 223, 0.75);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+}
+
+.filter-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+
+.filter-btn {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(94, 29, 45, 0.14);
+  background: var(--masa-white);
+  color: var(--masa-burgundy-deep);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn.is-active {
+  background: var(--masa-burgundy);
+  border-color: var(--masa-burgundy);
+  color: var(--masa-blush-light);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.bento-card {
+  background: var(--masa-white);
+  border: 1px solid rgba(94, 29, 45, 0.08);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 18px rgba(66, 19, 32, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+}
+
+.bento-card__media {
+  position: relative;
+  border: none;
+  padding: 0;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--masa-cream-warm);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.bento-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.bento-card:hover .bento-card__media img {
+  transform: scale(1.04);
+}
+
+.price-pill {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(251, 246, 241, 0.96);
+  color: var(--masa-burgundy-deep);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.bento-card__body {
+  padding: 13px 14px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bento-card__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--masa-burgundy-deep);
+  line-height: 1.18;
+}
+
+.bento-card__note {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  color: var(--masa-cocoa-soft);
+}
+
+.bento-card__add {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: var(--masa-burgundy);
+  color: var(--masa-blush-light);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.bento-card__add:hover {
+  background: var(--masa-burgundy-deep);
+  transform: scale(1.06);
+}
+
+@media (max-width: 960px) {
+  .bento-hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bento-brand {
+    grid-column: span 2;
+    min-height: 170px;
+  }
+
+  .bento-photo-tile {
+    min-height: 200px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .bento-mini-card img {
+    width: 58px;
+    height: 58px;
+  }
+}

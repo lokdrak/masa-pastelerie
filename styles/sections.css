@@ -1,0 +1,218 @@
+/* ==========================================================================
+   MASA Pastelerie — Especiales, Contacto H·C·E·L y Barra fija "Tu Box"
+   ========================================================================== */
+
+/* Sección Bento Especiales & Celebraciones */
+.bento-events {
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--masa-blush);
+  color: var(--masa-burgundy-deep);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(22px, 4vw, 40px);
+  align-items: center;
+}
+
+.bento-events__title {
+  margin: 10px 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  line-height: 1.05;
+}
+
+.bento-events__text {
+  margin: 0 0 16px;
+  font-size: 0.94rem;
+  color: var(--masa-cocoa);
+  max-width: 44ch;
+}
+
+.occasion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.occasion-chip {
+  border: 1.5px solid rgba(94, 29, 45, 0.26);
+  border-radius: var(--radius-pill);
+  padding: 7px 15px;
+  background: rgba(251, 246, 241, 0.85);
+  color: var(--masa-burgundy-deep);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.occasion-chip:hover {
+  background: var(--masa-burgundy);
+  color: var(--masa-blush-light);
+}
+
+.events-collage {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  height: 360px;
+}
+
+.events-collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.events-collage__tall {
+  grid-row: span 2;
+}
+
+/* Bloque Contacto H·C·E·L */
+.bento-contact {
+  border-radius: 28px;
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--masa-burgundy);
+  color: var(--masa-blush);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.contact-logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(247, 214, 223, 0.35);
+}
+
+.contact-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  color: var(--masa-blush-wordmark);
+}
+
+.hcel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.hcel-item {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(247, 214, 223, 0.08);
+  border: 1px solid rgba(247, 214, 223, 0.18);
+  font-size: 0.84rem;
+}
+
+.hcel-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--masa-blush);
+  color: var(--masa-burgundy-deep);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.hcel-item h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--masa-blush-light);
+}
+
+.hcel-item p {
+  margin: 0;
+  color: rgba(247, 214, 223, 0.86);
+}
+
+.contact-foot {
+  border-top: 1px solid rgba(247, 214, 223, 0.18);
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: rgba(247, 214, 223, 0.82);
+}
+
+/* Barra fija inferior "Tu Box" */
+.box-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-fab);
+  padding: 12px clamp(16px, 4vw, 40px);
+  background: var(--masa-burgundy-deep);
+  color: var(--masa-blush-light);
+  border-top: 1px solid rgba(247, 214, 223, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 -8px 28px rgba(42, 13, 22, 0.22);
+}
+
+.box-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+}
+
+.box-thumbs {
+  display: flex;
+}
+
+.box-thumbs img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--masa-burgundy-deep);
+  margin-left: -8px;
+}
+
+.box-thumbs img:first-child {
+  margin-left: 0;
+}
+
+@media (max-width: 960px) {
+  .bento-events {
+    grid-template-columns: 1fr;
+  }
+
+  .events-collage {
+    height: 260px;
+  }
+
+  .hcel-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .hcel-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,15 +1,11 @@
 /**
- * MASA Pastelerie — Punto de entrada principal (ES Modules)
+ * MASA Pastelerie — Punto de entrada oficial (Bento Editorial & Arma tu Box)
  */
 
-import { initPortalTransition } from './modules/portal-transition.js';
-import { initCatalogUI } from './modules/catalog-ui.js';
 import { initCartUI } from './modules/cart-ui.js';
-import { initMotionAndNav } from './modules/motion.js';
+import { initBentoUI } from './modules/bento-ui.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  const portal = initPortalTransition();
   initCartUI();
-  initCatalogUI();
-  initMotionAndNav(portal?.openPortal);
+  initBentoUI();
 });

@@ -1,11 +1,11 @@
 /**
- * MASA Pastelerie — Carrito persistente, Drawer táctil y WhatsApp
+ * MASA Pastelerie — Carrito persistente, cálculo real en Soles y WhatsApp
  * Sin diálogos nativos (alert / confirm / prompt).
  */
 
-import { BRAND_CONFIG } from '../data/menu-data.js';
+import { BRAND_CONFIG, PRODUCTS, formatPEN } from '../data/menu-data.js';
 
-const STORAGE_KEY = 'masa_pastelerie_cart_v1';
+const STORAGE_KEY = 'masa_pastelerie_cart_v2';
 
 let cart = loadCart();
 
@@ -14,7 +14,22 @@ function loadCart() {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    // Validar y sincronizar precios contra el catálogo vigente (11 productos)
+    return parsed
+      .map((entry) => {
+        const match = PRODUCTS.find((p) => p.id === entry.id);
+        if (!match) return null;
+        return {
+          id: match.id,
+          name: match.name,
+          presentation: match.presentation,
+          image: match.image,
+          price: match.price,
+          qty: Math.max(1, Number(entry.qty) || 1),
+        };
+      })
+      .filter(Boolean);
   } catch {
     return [];
   }
@@ -26,6 +41,21 @@ function saveCart() {
   } catch {
     // Modo privado sin storage: mantener en memoria
   }
+}
+
+export function getCartSnapshot() {
+  const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+  const totalAmount = cart.reduce((acc, item) => acc + item.qty * item.price, 0);
+  return {
+    items: cart.map((item) => ({ ...item })),
+    totalCount,
+    totalAmount,
+  };
+}
+
+function notifyCartUpdated() {
+  const snapshot = getCartSnapshot();
+  window.dispatchEvent(new CustomEvent('masa:cart-updated', { detail: snapshot }));
 }
 
 export function showToast(message) {
@@ -40,22 +70,18 @@ export function showToast(message) {
 
   window.setTimeout(() => {
     toast.remove();
-  }, 2600);
-}
-
-function getTotalCount() {
-  return cart.reduce((acc, item) => acc + item.qty, 0);
+  }, 2400);
 }
 
 function updateBadges() {
-  const total = getTotalCount();
+  const { totalCount } = getCartSnapshot();
   const navBadge = document.getElementById('cart-count-nav');
   const fabBadge = document.getElementById('cart-count-fab');
   const fab = document.getElementById('cart-fab');
 
-  if (navBadge) navBadge.textContent = String(total);
-  if (fabBadge) fabBadge.textContent = String(total);
-  if (fab) fab.classList.toggle('is-hidden', total === 0);
+  if (navBadge) navBadge.textContent = String(totalCount);
+  if (fabBadge) fabBadge.textContent = String(totalCount);
+  if (fab) fab.classList.toggle('is-hidden', totalCount === 0);
 }
 
 function renderCartDrawer() {
@@ -66,16 +92,19 @@ function renderCartDrawer() {
 
   if (!body) return;
 
-  const total = getTotalCount();
+  const { totalCount, totalAmount } = getCartSnapshot();
   if (summaryCount) {
-    summaryCount.textContent = `${total} ${total === 1 ? 'producto' : 'productos'}`;
+    summaryCount.textContent =
+      totalCount === 0
+        ? '0 productos · S/ 0.00'
+        : `${totalCount} ${totalCount === 1 ? 'postre' : 'postres'} · ${formatPEN(totalAmount)}`;
   }
 
   if (cart.length === 0) {
     body.innerHTML = `
       <div class="cart-empty">
         <p class="cart-empty__title">Tu pedido está vacío</p>
-        <p>Elige tus postres favoritos de La Carta y te armamos el mensaje listo para WhatsApp.</p>
+        <p>Elige tus postres favoritos de La Carta y te calculamos el total listo para WhatsApp.</p>
       </div>
     `;
     if (sendBtn) sendBtn.disabled = true;
@@ -93,7 +122,7 @@ function renderCartDrawer() {
         <img class="cart-item__img" src="${item.image}" alt="${item.name}" />
         <div>
           <p class="cart-item__name">${item.name}</p>
-          <p class="cart-item__sub">${item.presentation}</p>
+          <p class="cart-item__sub">${formatPEN(item.price)} c/u · Subtotal: <strong>${formatPEN(item.price * item.qty)}</strong></p>
           <div class="qty-control">
             <button type="button" data-cart-dec="${item.id}" aria-label="Disminuir cantidad">−</button>
             <span>${item.qty}</span>
@@ -138,6 +167,13 @@ function renderCartDrawer() {
   });
 }
 
+function syncAll() {
+  saveCart();
+  updateBadges();
+  renderCartDrawer();
+  notifyCartUpdated();
+}
+
 export function addToCart(product, qty = 1) {
   const existing = cart.find((item) => item.id === product.id);
   if (existing) {
@@ -148,13 +184,12 @@ export function addToCart(product, qty = 1) {
       name: product.name,
       presentation: product.presentation,
       image: product.image,
+      price: product.price,
       qty,
     });
   }
-  saveCart();
-  updateBadges();
-  renderCartDrawer();
-  showToast(`Agregado: ${product.name}`);
+  syncAll();
+  showToast(`Agregado: ${product.name} (${product.priceLabel})`);
 }
 
 function updateQty(id, delta) {
@@ -164,24 +199,18 @@ function updateQty(id, delta) {
   if (item.qty <= 0) {
     cart = cart.filter((entry) => entry.id !== id);
   }
-  saveCart();
-  updateBadges();
-  renderCartDrawer();
+  syncAll();
 }
 
 function removeItem(id) {
   cart = cart.filter((entry) => entry.id !== id);
-  saveCart();
-  updateBadges();
-  renderCartDrawer();
+  syncAll();
   showToast('Producto eliminado del pedido');
 }
 
 function clearCart() {
   cart = [];
-  saveCart();
-  updateBadges();
-  renderCartDrawer();
+  syncAll();
   showToast('Pedido vaciado');
 }
 
@@ -215,15 +244,17 @@ function sendOrderToWhatsApp() {
     return;
   }
 
+  const { totalAmount } = getCartSnapshot();
   const delivery = document.getElementById('cart-delivery')?.value || 'Delivery en Lima';
   const name = document.getElementById('cart-customer-name')?.value.trim();
   const notes = document.getElementById('cart-notes')?.value.trim();
 
   const lines = [
-    `¡Hola *${BRAND_CONFIG.name}*! Quisiera consultar disponibilidad y precio de mi pedido:`,
+    `¡Hola *${BRAND_CONFIG.name}*! Quisiera realizar este pedido:`,
     '',
-    ...cart.map((item) => `• ${item.qty}× ${item.name} (${item.presentation})`),
+    ...cart.map((item) => `• ${item.qty}× ${item.name} — ${formatPEN(item.price * item.qty)}`),
     '',
+    `*Total estimado:* ${formatPEN(totalAmount)}`,
     `*Entrega:* ${delivery}`,
   ];
 
@@ -248,4 +279,5 @@ export function initCartUI() {
 
   updateBadges();
   renderCartDrawer();
+  notifyCartUpdated();
 }

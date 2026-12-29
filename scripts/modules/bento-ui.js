@@ -1,19 +1,23 @@
 /**
- * MASA Pastelerie — Catálogo interactivo y Modal táctil de producto
+ * MASA Pastelerie — UI Oficial (Bento Editorial & Arma tu Box)
  */
 
-import { BRAND_CONFIG, CATEGORIES, PRODUCTS } from '../data/menu-data.js';
-import { addToCart, openCartDrawer } from './cart-ui.js';
+import { BRAND_CONFIG, CATEGORIES, PRODUCTS, formatPEN } from '../data/menu-data.js';
+import { addToCart, getCartSnapshot, openCartDrawer } from './cart-ui.js';
 
-export function initCatalogUI() {
+export function initBentoUI() {
   const filterStrip = document.getElementById('filter-strip');
   const productsGrid = document.getElementById('products-grid');
   const catalogCount = document.getElementById('catalog-count');
+  const boxThumbs = document.getElementById('box-thumbs');
+  const boxSummary = document.getElementById('box-summary');
+  const boxOpenBtn = document.getElementById('box-open-btn');
 
   const modal = document.getElementById('product-modal');
   const backdrop = document.getElementById('overlay-backdrop');
   const modalClose = document.getElementById('modal-close-btn');
   const modalImg = document.getElementById('modal-img');
+  const modalGallery = document.getElementById('modal-gallery');
   const modalBadge = document.getElementById('modal-badge');
   const modalTitle = document.getElementById('modal-title');
   const modalDesc = document.getElementById('modal-desc');
@@ -36,10 +40,24 @@ export function initCatalogUI() {
     document.body.classList.toggle('overlay-open', anyOpen);
   }
 
+  function renderBoxBar(snapshot) {
+    if (!boxSummary || !boxThumbs) return;
+    const { items, totalCount, totalAmount } = snapshot || getCartSnapshot();
+    boxThumbs.innerHTML = items
+      .slice(0, 4)
+      .map((item) => `<img src="${item.image}" alt="" />`)
+      .join('');
+    boxSummary.innerHTML =
+      totalCount === 0
+        ? 'Tu Box: <strong>0 postres</strong> · S/ 0.00'
+        : `Tu Box: <strong>${totalCount}</strong> ${totalCount === 1 ? 'postre' : 'postres'} · <strong>${formatPEN(totalAmount)}</strong>`;
+  }
+
   function renderFilters() {
     if (!filterStrip) return;
     filterStrip.innerHTML = CATEGORIES.map((cat) => {
       const isActive = cat === activeCategory;
+      const label = cat === 'Todos' ? `Todos (${PRODUCTS.length})` : cat;
       return `
         <button
           type="button"
@@ -47,7 +65,7 @@ export function initCatalogUI() {
           data-category="${cat}"
           aria-pressed="${isActive}"
         >
-          ${cat}
+          ${label}
         </button>
       `;
     }).join('');
@@ -66,7 +84,7 @@ export function initCatalogUI() {
     const filtered =
       activeCategory === 'Todos'
         ? PRODUCTS
-        : PRODUCTS.filter((product) => product.category === activeCategory);
+        : PRODUCTS.filter((p) => p.category === activeCategory);
 
     if (catalogCount) {
       catalogCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'postre' : 'postres'}`;
@@ -74,38 +92,36 @@ export function initCatalogUI() {
 
     productsGrid.innerHTML = filtered
       .map(
-        (product) => `
-        <article class="product-card reveal-item is-visible">
+        (p) => `
+        <article class="bento-card">
           <button
             type="button"
-            class="product-card__media"
-            data-open-modal="${product.id}"
-            aria-label="Ver detalles de ${product.name}"
+            class="bento-card__media"
+            data-open-modal="${p.id}"
+            aria-label="Ver detalles de ${p.name}"
           >
             <img
-              src="${product.image}"
-              alt="${product.name}"
+              src="${p.image}"
+              alt="${p.name}"
               loading="lazy"
               decoding="async"
-              style="object-position: ${product.imagePosition};"
+              style="object-position: ${p.imagePosition};"
             />
-            <span class="product-card__badge">${product.badge}</span>
+            <span class="price-pill">${p.priceLabel}</span>
           </button>
-
-          <div class="product-card__body">
-            <span class="product-card__cat">${product.category}</span>
-            <h3 class="product-card__title">${product.name}</h3>
-            <p class="product-card__desc">${product.description}</p>
-            <div class="product-card__foot">
-              <span class="product-card__price">${product.priceLabel}</span>
-              <button
-                type="button"
-                class="btn-add"
-                data-quick-add="${product.id}"
-              >
-                + Agregar
-              </button>
+          <div class="bento-card__body">
+            <div>
+              <h3 class="bento-card__name">${p.name}</h3>
+              <p class="bento-card__note">${p.note}</p>
             </div>
+            <button
+              type="button"
+              class="bento-card__add"
+              data-quick-add="${p.id}"
+              aria-label="Agregar ${p.name} al pedido"
+            >
+              +
+            </button>
           </div>
         </article>
       `
@@ -113,7 +129,7 @@ export function initCatalogUI() {
       .join('');
 
     productsGrid.querySelectorAll('[data-open-modal]').forEach((btn) => {
-      btn.addEventListener('click', () => openProductModal(btn.dataset.openModal));
+      btn.addEventListener('click', () => openModal(btn.dataset.openModal));
     });
 
     productsGrid.querySelectorAll('[data-quick-add]').forEach((btn) => {
@@ -124,7 +140,41 @@ export function initCatalogUI() {
     });
   }
 
-  function openProductModal(productId) {
+  function renderModalGallery(product) {
+    if (!modalGallery) return;
+    if (!Array.isArray(product.gallery) || product.gallery.length < 2) {
+      modalGallery.innerHTML = '';
+      modalGallery.hidden = true;
+      return;
+    }
+
+    modalGallery.hidden = false;
+    modalGallery.innerHTML = product.gallery
+      .map(
+        (src, idx) => `
+        <button
+          type="button"
+          class="modal-gallery__thumb ${idx === 0 ? 'is-active' : ''}"
+          data-gallery-src="${src}"
+          aria-label="Ver foto ${idx + 1} de ${product.name}"
+        >
+          <img src="${src}" alt="" />
+        </button>
+      `
+      )
+      .join('');
+
+    modalGallery.querySelectorAll('.modal-gallery__thumb').forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        modalImg.src = thumb.dataset.gallerySrc;
+        modalGallery.querySelectorAll('.modal-gallery__thumb').forEach((el) => {
+          el.classList.toggle('is-active', el === thumb);
+        });
+      });
+    });
+  }
+
+  function openModal(productId) {
     const product = PRODUCTS.find((p) => p.id === productId);
     if (!product || !modal) return;
 
@@ -137,8 +187,9 @@ export function initCatalogUI() {
     modalTitle.textContent = product.name;
     modalDesc.textContent = product.description;
     modalPresentation.textContent = `Presentación: ${product.presentation}`;
-    modalPrice.textContent = `Precio: ${product.priceLabel} por WhatsApp`;
+    modalPrice.textContent = `Precio: ${product.priceLabel}`;
     modalQtyVal.textContent = String(modalQty);
+    renderModalGallery(product);
 
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
@@ -146,7 +197,7 @@ export function initCatalogUI() {
     modalClose?.focus();
   }
 
-  function closeProductModal() {
+  function closeModal() {
     if (!modal) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
@@ -154,10 +205,10 @@ export function initCatalogUI() {
     setBackdropState();
   }
 
-  // Controles del modal
-  modalClose?.addEventListener('click', closeProductModal);
+  // Eventos del modal y backdrop
+  modalClose?.addEventListener('click', closeModal);
   backdrop?.addEventListener('click', () => {
-    closeProductModal();
+    closeModal();
     const drawer = document.getElementById('cart-drawer');
     if (drawer?.classList.contains('is-open')) {
       drawer.classList.remove('is-open');
@@ -181,32 +232,35 @@ export function initCatalogUI() {
   modalAddBtn?.addEventListener('click', () => {
     if (!activeProduct) return;
     addToCart(activeProduct, modalQty);
-    closeProductModal();
+    closeModal();
     openCartDrawer();
   });
 
   window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && modal?.classList.contains('is-open')) {
-      closeProductModal();
+      closeModal();
     }
   });
 
-  // Conectar las 3 tarjetas editoriales del Manifiesto
-  document.querySelectorAll('[data-showcase-id]').forEach((card) => {
-    card.addEventListener('click', () => openProductModal(card.dataset.showcaseId));
+  // Hero tiles -> modal
+  document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => openModal(btn.dataset.openModal));
   });
 
-  // Conectar los chips de ocasión de la sección Especiales hacia WhatsApp
+  // Chips de ocasión -> WhatsApp
   document.querySelectorAll('[data-occasion]').forEach((chip) => {
     chip.addEventListener('click', () => {
-      const occasion = chip.dataset.occasion;
       const text = encodeURIComponent(
-        `¡Hola ${BRAND_CONFIG.name}! Me gustaría cotizar un pedido especial para: ${occasion}.`
+        `¡Hola ${BRAND_CONFIG.name}! Me gustaría cotizar un pedido especial para: ${chip.dataset.occasion}.`
       );
       window.open(`https://wa.me/${BRAND_CONFIG.whatsapp}?text=${text}`, '_blank', 'noopener,noreferrer');
     });
   });
 
+  boxOpenBtn?.addEventListener('click', openCartDrawer);
+  window.addEventListener('masa:cart-updated', (event) => renderBoxBar(event.detail));
+
   renderFilters();
   renderProducts();
+  renderBoxBar(getCartSnapshot());
 }
