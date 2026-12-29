@@ -134,6 +134,39 @@ a {
   opacity: 0.88;
 }
 
+.ig-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(247, 214, 223, 0.14);
+  border: 1px solid rgba(247, 214, 223, 0.38);
+  color: var(--masa-blush-light);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ig-pill:hover {
+  background: var(--masa-blush);
+  color: var(--masa-burgundy-deep);
+  transform: translateY(-1px);
+}
+
+.ig-pill svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.ig-pill__arrow {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
 .bento-brand__word {
   margin: 0;
   font-family: var(--font-serif);
