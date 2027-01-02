@@ -3,7 +3,7 @@
  * Sin diálogos nativos (alert / confirm / prompt).
  */
 
-import { BRAND_CONFIG, PRODUCTS, formatPEN } from '../data/menu-data.js';
+import { BRAND_CONFIG, findOrderItemById, formatPEN } from '../data/menu-data.js';
 
 const STORAGE_KEY = 'masa_pastelerie_cart_v2';
 
@@ -18,7 +18,7 @@ function loadCart() {
     // Validar y sincronizar precios contra el catálogo vigente (11 productos)
     return parsed
       .map((entry) => {
-        const match = PRODUCTS.find((p) => p.id === entry.id);
+        const match = findOrderItemById(entry.id);
         if (!match) return null;
         return {
           id: match.id,
@@ -192,7 +192,7 @@ export function addToCart(product, qty = 1) {
   showToast(`Agregado: ${product.name} (${product.priceLabel})`);
 }
 
-function updateQty(id, delta) {
+export function updateCartQty(id, delta) {
   const item = cart.find((entry) => entry.id === id);
   if (!item) return;
   item.qty += delta;
@@ -200,6 +200,10 @@ function updateQty(id, delta) {
     cart = cart.filter((entry) => entry.id !== id);
   }
   syncAll();
+}
+
+function updateQty(id, delta) {
+  updateCartQty(id, delta);
 }
 
 function removeItem(id) {

@@ -3,7 +3,7 @@
  */
 
 import { BRAND_CONFIG, CATEGORIES, PRODUCTS, formatPEN } from '../data/menu-data.js';
-import { addToCart, getCartSnapshot, openCartDrawer } from './cart-ui.js';
+import { addToCart, getCartSnapshot, openCartDrawer, updateCartQty } from './cart-ui.js';
 
 export function initBentoUI() {
   const filterStrip = document.getElementById('filter-strip');
@@ -21,6 +21,7 @@ export function initBentoUI() {
   const modalBadge = document.getElementById('modal-badge');
   const modalTitle = document.getElementById('modal-title');
   const modalDesc = document.getElementById('modal-desc');
+  const modalVariants = document.getElementById('modal-variants');
   const modalPresentation = document.getElementById('modal-presentation');
   const modalPrice = document.getElementById('modal-price');
   const modalQtyVal = document.getElementById('modal-qty-val');
@@ -28,9 +29,37 @@ export function initBentoUI() {
   const modalQtyInc = document.getElementById('modal-qty-inc');
   const modalAddBtn = document.getElementById('modal-add-btn');
 
+  const boxBar = document.querySelector('.box-bar');
+  const selectedVariantByProduct = new Map();
   let activeCategory = 'Todos';
   let activeProduct = null;
+  let activeModalVariantId = null;
   let modalQty = 1;
+  let lastTotalCount = 0;
+
+  function getSelectedVariantId(product) {
+    if (!Array.isArray(product.variants) || product.variants.length === 0) return null;
+    if (!selectedVariantByProduct.has(product.id)) {
+      selectedVariantByProduct.set(product.id, product.variants[0].id);
+    }
+    return selectedVariantByProduct.get(product.id);
+  }
+
+  function getOrderPayload(product, variantId = null) {
+    if (!Array.isArray(product.variants) || product.variants.length === 0) return product;
+    const v =
+      product.variants.find((item) => item.id === variantId) ||
+      product.variants.find((item) => item.id === getSelectedVariantId(product)) ||
+      product.variants[0];
+    return {
+      id: v.id,
+      name: v.cartName,
+      presentation: product.presentation,
+      image: product.image,
+      price: product.price,
+      priceLabel: product.priceLabel,
+    };
+  }
 
   function setBackdropState() {
     const cartOpen = document.getElementById('cart-drawer')?.classList.contains('is-open');
@@ -51,6 +80,13 @@ export function initBentoUI() {
       totalCount === 0
         ? 'Tu Box: <strong>0 postres</strong> · S/ 0.00'
         : `Tu Box: <strong>${totalCount}</strong> ${totalCount === 1 ? 'postre' : 'postres'} · <strong>${formatPEN(totalAmount)}</strong>`;
+    if (boxBar && totalCount > lastTotalCount) {
+      boxBar.classList.remove('is-bumped');
+      void boxBar.offsetWidth;
+      boxBar.classList.add('is-bumped');
+      window.setTimeout(() => boxBar.classList.remove('is-bumped'), 340);
+    }
+    lastTotalCount = totalCount;
   }
 
   function renderFilters() {
@@ -79,20 +115,121 @@ export function initBentoUI() {
     });
   }
 
+  function buildCardActionHtml(product, qty, payload) {
+    if (qty > 0) {
+      return `
+        <div class="bento-card__stepper" aria-label="Cantidad de ${payload.name}">
+          <button type="button" data-card-dec="${payload.id}" aria-label="Quitar uno de ${payload.name}">−</button>
+          <span>${qty}</span>
+          <button type="button" data-card-inc="${payload.id}" aria-label="Agregar uno más de ${payload.name}">+</button>
+        </div>
+      `;
+    }
+    return `
+      <button
+        type="button"
+        class="bento-card__add"
+        data-quick-add="${product.id}"
+        data-variant-id="${payload.id}"
+        aria-label="Agregar ${payload.name} al pedido"
+      >
+        +
+      </button>
+    `;
+  }
+
+  function buildCardVariantsHtml(product, qtyById) {
+    if (!Array.isArray(product.variants) || product.variants.length === 0) return '';
+    const activeId = getSelectedVariantId(product);
+    return product.variants
+      .map((v) => {
+        const isActive = v.id === activeId;
+        const qty = qtyById.get(v.id) || 0;
+        const badge = qty > 0 ? `<span class="variant-pill__qty">· ${qty}</span>` : '';
+        return `
+          <button
+            type="button"
+            class="variant-pill ${isActive ? 'is-active' : ''}"
+            data-variant-product="${product.id}"
+            data-variant-id="${v.id}"
+            aria-pressed="${isActive}"
+          >
+            ${v.label}${badge}
+          </button>
+        `;
+      })
+      .join('');
+  }
+
+  function bindCardAction(container) {
+    container.querySelector('[data-quick-add]')?.addEventListener('click', (event) => {
+      const productId = event.currentTarget.dataset.quickAdd;
+      const variantId = event.currentTarget.dataset.variantId;
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (product) addToCart(getOrderPayload(product, variantId), 1);
+    });
+    container.querySelector('[data-card-dec]')?.addEventListener('click', (event) => {
+      updateCartQty(event.currentTarget.dataset.cardDec, -1);
+    });
+    container.querySelector('[data-card-inc]')?.addEventListener('click', (event) => {
+      updateCartQty(event.currentTarget.dataset.cardInc, 1);
+    });
+  }
+
+  function bindCardVariants(container) {
+    container.querySelectorAll('[data-variant-product]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const productId = btn.dataset.variantProduct;
+        const variantId = btn.dataset.variantId;
+        selectedVariantByProduct.set(productId, variantId);
+        syncSingleCard(productId, getCartSnapshot());
+      });
+    });
+  }
+
+  function syncSingleCard(productId, snapshot) {
+    const product = PRODUCTS.find((p) => p.id === productId);
+    if (!product || !productsGrid) return;
+    const qtyById = new Map((snapshot?.items || []).map((item) => [item.id, item.qty]));
+    const payload = getOrderPayload(product, getSelectedVariantId(product));
+    const actionSlot = productsGrid.querySelector(`[data-card-action="${product.id}"]`);
+    if (actionSlot) {
+      actionSlot.innerHTML = buildCardActionHtml(product, qtyById.get(payload.id) || 0, payload);
+      bindCardAction(actionSlot);
+    }
+    const variantsSlot = productsGrid.querySelector(`[data-card-variants="${product.id}"]`);
+    if (variantsSlot) {
+      variantsSlot.innerHTML = buildCardVariantsHtml(product, qtyById);
+      bindCardVariants(variantsSlot);
+    }
+  }
+
+  function syncCardActions(snapshot) {
+    if (!productsGrid) return;
+    productsGrid.querySelectorAll('[data-card-action]').forEach((slot) => {
+      syncSingleCard(slot.dataset.cardAction, snapshot);
+    });
+  }
+
   function renderProducts() {
     if (!productsGrid) return;
     const filtered =
       activeCategory === 'Todos'
         ? PRODUCTS
         : PRODUCTS.filter((p) => p.category === activeCategory);
+    const qtyById = new Map(getCartSnapshot().items.map((item) => [item.id, item.qty]));
 
     if (catalogCount) {
       catalogCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'postre' : 'postres'}`;
     }
 
     productsGrid.innerHTML = filtered
-      .map(
-        (p) => `
+      .map((p) => {
+        const payload = getOrderPayload(p, getSelectedVariantId(p));
+        const variantsHtml = Array.isArray(p.variants) && p.variants.length > 0
+          ? `<div class="variant-pills variant-pills--card" data-card-variants="${p.id}">${buildCardVariantsHtml(p, qtyById)}</div>`
+          : '';
+        return `
         <article class="bento-card">
           <button
             type="button"
@@ -114,30 +251,22 @@ export function initBentoUI() {
               <h3 class="bento-card__name">${p.name}</h3>
               <p class="bento-card__note">${p.note}</p>
             </div>
-            <button
-              type="button"
-              class="bento-card__add"
-              data-quick-add="${p.id}"
-              aria-label="Agregar ${p.name} al pedido"
-            >
-              +
-            </button>
+            <div data-card-action="${p.id}">
+              ${buildCardActionHtml(p, qtyById.get(payload.id) || 0, payload)}
+            </div>
           </div>
+          ${variantsHtml}
         </article>
-      `
-      )
+      `;
+      })
       .join('');
 
     productsGrid.querySelectorAll('[data-open-modal]').forEach((btn) => {
       btn.addEventListener('click', () => openModal(btn.dataset.openModal));
     });
 
-    productsGrid.querySelectorAll('[data-quick-add]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const item = PRODUCTS.find((p) => p.id === btn.dataset.quickAdd);
-        if (item) addToCart(item, 1);
-      });
-    });
+    productsGrid.querySelectorAll('[data-card-action]').forEach(bindCardAction);
+    productsGrid.querySelectorAll('[data-card-variants]').forEach(bindCardVariants);
   }
 
   function renderModalGallery(product) {
@@ -174,6 +303,46 @@ export function initBentoUI() {
     });
   }
 
+  function renderModalVariants(product) {
+    if (!modalVariants) return;
+    if (!Array.isArray(product.variants) || product.variants.length === 0) {
+      modalVariants.innerHTML = '';
+      modalVariants.hidden = true;
+      activeModalVariantId = null;
+      return;
+    }
+
+    activeModalVariantId = getSelectedVariantId(product);
+    modalVariants.hidden = false;
+    modalVariants.innerHTML = product.variants
+      .map(
+        (v) => `
+        <button
+          type="button"
+          class="variant-pill ${v.id === activeModalVariantId ? 'is-active' : ''}"
+          data-modal-variant="${v.id}"
+          aria-pressed="${v.id === activeModalVariantId}"
+        >
+          ${v.label}
+        </button>
+      `
+      )
+      .join('');
+
+    modalVariants.querySelectorAll('[data-modal-variant]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeModalVariantId = btn.dataset.modalVariant;
+        selectedVariantByProduct.set(product.id, activeModalVariantId);
+        modalVariants.querySelectorAll('[data-modal-variant]').forEach((el) => {
+          const active = el === btn;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-pressed', String(active));
+        });
+        syncSingleCard(product.id, getCartSnapshot());
+      });
+    });
+  }
+
   function openModal(productId) {
     const product = PRODUCTS.find((p) => p.id === productId);
     if (!product || !modal) return;
@@ -189,6 +358,7 @@ export function initBentoUI() {
     modalPresentation.textContent = `Presentación: ${product.presentation}`;
     modalPrice.textContent = `Precio: ${product.priceLabel}`;
     modalQtyVal.textContent = String(modalQty);
+    renderModalVariants(product);
     renderModalGallery(product);
 
     modal.classList.add('is-open');
@@ -231,7 +401,7 @@ export function initBentoUI() {
 
   modalAddBtn?.addEventListener('click', () => {
     if (!activeProduct) return;
-    addToCart(activeProduct, modalQty);
+    addToCart(getOrderPayload(activeProduct, activeModalVariantId), modalQty);
     closeModal();
     openCartDrawer();
   });
@@ -258,9 +428,14 @@ export function initBentoUI() {
   });
 
   boxOpenBtn?.addEventListener('click', openCartDrawer);
-  window.addEventListener('masa:cart-updated', (event) => renderBoxBar(event.detail));
+  window.addEventListener('masa:cart-updated', (event) => {
+    renderBoxBar(event.detail);
+    syncCardActions(event.detail);
+  });
 
   renderFilters();
   renderProducts();
-  renderBoxBar(getCartSnapshot());
+  const initialSnapshot = getCartSnapshot();
+  lastTotalCount = initialSnapshot.totalCount;
+  renderBoxBar(initialSnapshot);
 }

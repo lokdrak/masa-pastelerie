@@ -191,7 +191,7 @@
   right: 0;
   bottom: 0;
   z-index: var(--z-fab);
-  padding: 12px clamp(16px, 4vw, 40px);
+  padding: 12px clamp(16px, 4vw, 40px) calc(12px + env(safe-area-inset-bottom, 0px));
   background: var(--masa-burgundy-deep);
   color: var(--masa-blush-light);
   border-top: 1px solid rgba(247, 214, 223, 0.22);
@@ -200,6 +200,16 @@
   justify-content: space-between;
   gap: 12px;
   box-shadow: 0 -8px 28px rgba(42, 13, 22, 0.22);
+}
+
+.box-bar.is-bumped .box-bar__left {
+  animation: boxPulse 0.32s ease;
+}
+
+@keyframes boxPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.04); }
+  100% { transform: scale(1); }
 }
 
 .box-bar__left {
@@ -243,5 +253,70 @@
 @media (max-width: 600px) {
   .hcel-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Selector de sabores para productos con variantes (Empanada artesanal) */
+.variant-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.variant-pills[hidden] {
+  display: none;
+}
+
+.variant-pills--card {
+  padding: 0 14px 14px;
+  margin-top: -2px;
+}
+
+.variant-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(94, 29, 45, 0.22);
+  background: var(--masa-cream);
+  color: var(--masa-burgundy-deep);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.variant-pill:hover {
+  border-color: var(--masa-burgundy);
+}
+
+.variant-pill.is-active {
+  background: var(--masa-burgundy);
+  border-color: var(--masa-burgundy);
+  color: var(--masa-blush-light);
+}
+
+.variant-pill__qty {
+  font-weight: 800;
+  opacity: 0.92;
+}
+
+/* Evita que "Ver pedido →" salte a 2 líneas en móviles */
+.box-bar .btn-primary {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .box-bar__left {
+    font-size: 0.8rem;
+    min-width: 0;
+  }
+
+  #box-summary {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }

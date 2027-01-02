@@ -8,8 +8,8 @@ export const BRAND_CONFIG = {
   name: 'MASA Pastelerie',
   tagline: "l'essence de la saveur",
   city: 'Lima, Perú',
-  whatsapp: '51918760291',
-  whatsappDisplay: '918 760 291',
+  whatsapp: '51913075490',
+  whatsappDisplay: '913 075 490',
   instagram: '@masapastelerie',
   instagramUrl: 'https://www.instagram.com/masapastelerie/',
   hours: 'Lun – Sáb · 9:00 a.m. – 7:00 p.m. (ref.)',
@@ -29,6 +29,26 @@ export function formatPEN(amount) {
   return `S/ ${Number(amount).toFixed(2)}`;
 }
 
+export function findOrderItemById(id) {
+  for (const product of PRODUCTS) {
+    if (Array.isArray(product.variants)) {
+      const variant = product.variants.find((v) => v.id === id);
+      if (variant) {
+        return {
+          id: variant.id,
+          name: variant.cartName,
+          presentation: product.presentation,
+          image: product.image,
+          price: product.price,
+          priceLabel: product.priceLabel,
+        };
+      }
+    }
+    if (product.id === id) return product;
+  }
+  return null;
+}
+
 export const PRODUCTS = [
   {
     id: 'carrot-cake',
@@ -41,7 +61,7 @@ export const PRODUCTS = [
     note: 'Frosting & pecanas',
     description:
       'Bizcocho húmedo de zanahoria especiado con canela, cubierto con frosting suave en espiral y borde de pecanas tostadas.',
-    image: './assets/images/carrot-cake.jpg',
+    image: './assets/images/carrot-cake.webp',
     imagePosition: 'center center',
   },
   {
@@ -55,12 +75,12 @@ export const PRODUCTS = [
     note: 'Fudge artesanal',
     description:
       'Bizcocho húmedo de cacao con relleno de manjar y baño espeso de fudge artesanal. Disponible por porción o torta entera a pedido.',
-    image: './assets/images/torta-chocolate.jpg',
+    image: './assets/images/torta-chocolate.webp',
     imagePosition: 'center center',
     gallery: [
-      './assets/images/torta-chocolate.jpg',
-      './assets/images/torta-chocolate-virutas.jpg',
-      './assets/images/porcion-chocolate.jpg',
+      './assets/images/torta-chocolate.webp',
+      './assets/images/torta-chocolate-virutas.webp',
+      './assets/images/porcion-chocolate.webp',
     ],
   },
   {
@@ -74,7 +94,7 @@ export const PRODUCTS = [
     note: 'Arándanos naturales',
     description:
       'Base dorada y relleno cremoso coronado con compota artesanal de frutos rojos y arándanos enteros.',
-    image: './assets/images/cheesecake-arandanos.jpg',
+    image: './assets/images/cheesecake-arandanos.webp',
     imagePosition: 'center center',
   },
   {
@@ -88,7 +108,7 @@ export const PRODUCTS = [
     note: 'Toque tropical',
     description:
       'Equilibrio perfecto entre crema suave y salsa natural de maracuyá y mango con semillas.',
-    image: './assets/images/cheesecake-maracuya.jpg',
+    image: './assets/images/cheesecake-maracuya.webp',
     imagePosition: 'center center',
   },
   {
@@ -102,50 +122,27 @@ export const PRODUCTS = [
     note: 'Bizcocho & flan',
     description:
       'Doble textura en un solo bocado: bizcocho de chocolate húmedo y flan sedoso con caramelo.',
-    image: './assets/images/chocoflan.jpg',
+    image: './assets/images/chocoflan.webp',
     imagePosition: 'center center',
   },
   {
-    id: 'empanada-carne',
-    name: 'Empanada de carne',
+    id: 'empanadas-artesanales',
+    name: 'Empanada artesanal',
     category: 'Empanadas',
     badge: 'Horneada',
     presentation: 'Unidad artesanal',
     price: 6,
     priceLabel: 'S/ 6.00',
-    note: 'Relleno clásico',
+    note: 'Elige tu relleno',
     description:
-      'Masa horneada dorada con repulgue a mano y jugoso relleno tradicional de carne.',
-    image: './assets/images/empanadas.jpg',
+      'Masa horneada dorada con repulgue a mano. Elige tu relleno favorito: carne clásica, pollo sazonado o jamón y queso fundido.',
+    image: './assets/images/empanadas.webp',
     imagePosition: 'center center',
-  },
-  {
-    id: 'empanada-pollo',
-    name: 'Empanada de pollo',
-    category: 'Empanadas',
-    badge: 'Horneada',
-    presentation: 'Unidad artesanal',
-    price: 6,
-    priceLabel: 'S/ 6.00',
-    note: 'Masa dorada',
-    description:
-      'Masa horneada dorada con repulgue a mano y suave relleno sazonado de pollo deshilachado.',
-    image: './assets/images/empanadas.jpg',
-    imagePosition: 'center 20%',
-  },
-  {
-    id: 'empanada-jamon-queso',
-    name: 'Empanada de jamón y queso',
-    category: 'Empanadas',
-    badge: 'Horneada',
-    presentation: 'Unidad artesanal',
-    price: 6,
-    priceLabel: 'S/ 6.00',
-    note: 'Queso fundido',
-    description:
-      'Masa horneada dorada con repulgue a mano rellena de jamón y queso fundido.',
-    image: './assets/images/empanadas.jpg',
-    imagePosition: 'center 82%',
+    variants: [
+      { id: 'empanada-carne', label: 'Carne', cartName: 'Empanada de carne' },
+      { id: 'empanada-pollo', label: 'Pollo', cartName: 'Empanada de pollo' },
+      { id: 'empanada-jamon-queso', label: 'Jamón y queso', cartName: 'Empanada de jamón y queso' },
+    ],
   },
   {
     id: 'brownie',
@@ -158,7 +155,7 @@ export const PRODUCTS = [
     note: 'Costra brillante',
     description:
       'Brownie intenso de chocolate con centro húmedo fudgy y característica costra brillante crackle.',
-    image: './assets/images/brownies.jpg',
+    image: './assets/images/brownies.webp',
     imagePosition: 'center center',
   },
   {
@@ -172,7 +169,7 @@ export const PRODUCTS = [
     note: 'Fresas frescas',
     description:
       'Base crocante rellena de crema suave y fresas frescas dispuestas en flor con brillo natural.',
-    image: './assets/images/tartaleta-fresa.jpg',
+    image: './assets/images/tartaleta-fresa.webp',
     imagePosition: 'center 62%',
   },
   {
@@ -186,7 +183,7 @@ export const PRODUCTS = [
     note: 'Enrejado & canela',
     description:
       'Masa quebrada dorada con enrejado clásico, relleno tibio de manzanas caramelizadas y canela.',
-    image: './assets/images/pie-manzana.jpg',
+    image: './assets/images/pie-manzana.webp',
     imagePosition: 'center center',
   },
 ];
